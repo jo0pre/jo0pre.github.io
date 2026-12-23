@@ -673,6 +673,15 @@
       .contact-form {padding:1rem}
       figcaption {font-size:.66rem}
     }
+    .recent-site {color:var(--text-main);text-decoration:none}
+    .recent-site svg {display:block;width:100%;height:auto}
+    .site-label {display:flex;justify-content:space-between;color:var(--accent-primary);font-size:.8rem;font-weight:600;margin-bottom:.6rem}
+    .recent-site:hover .site-label span {text-decoration:underline}
+    @media(min-width:901px){
+      .showcase-grid {grid-template-columns:repeat(6,minmax(0,1fr))}
+      .showcase-card {grid-column:span 2}
+      .recent-site {grid-column:span 3}
+    }
     @media(prefers-reduced-motion:reduce){
       * {scroll-behavior:auto;transition:none!important;animation:none!important}
     }
@@ -846,14 +855,44 @@
       <!-- FILTER TABS -->
       <div class="filter-tabs">
         <button class="tab-btn active" onclick="filterShowcase('all', event)">All work</button>
+        <button class="tab-btn" onclick="filterShowcase('recent', event)">Recent designs (2)</button>
         <button class="tab-btn" onclick="filterShowcase('aidesign', event)">AI designs (6)</button>
-        <button class="tab-btn" onclick="filterShowcase('webdesign', event)">Web Design (4)</button>
+        <button class="tab-btn" onclick="filterShowcase('webdesign', event)">Web Design (6)</button>
         <button class="tab-btn" onclick="filterShowcase('logo', event)">Logo Design (4)</button>
         <button class="tab-btn" onclick="filterShowcase('banner', event)">Banners (4)</button>
         <button class="tab-btn" onclick="filterShowcase('video', event)">Videos & Motion (8)</button>
       </div>
 
       <!-- SHOWCASE GRID -->
+      <template id="slg-cover">
+        <svg viewBox="0 0 600 290" aria-hidden="true">
+          <rect width="600" height="290" fill="#0b233e"/>
+          <g stroke="#477492" fill="none" stroke-width="1.5">
+            <path d="M270 290L490 18 660 128M298 290L490 43 660 153M326 290L490 68 660 178M354 290L490 93 660 203M382 290L490 118 660 228M410 290L490 143 660 253M438 290L490 168 660 278M466 290L490 193 660 303"/>
+            <path stroke="#e7c986" stroke-width="3" d="M242 290L490 -7 660 103M490 0V290"/>
+          </g>
+          <path stroke="#e7c986" stroke-width="4" d="M54 72H116"/>
+          <text x="49" y="175" fill="#fff" style="font: bold 110px Georgia,serif;letter-spacing:-5px">SLG</text>
+          <text x="55" y="211" fill="#eed6a1" style="font: bold 16px Arial;letter-spacing:3px">CONSULTING GROUP</text>
+        </svg>
+      </template>
+      <template id="orchid-cover">
+        <svg viewBox="0 0 600 290" aria-hidden="true">
+          <defs>
+            <radialGradient id="petal"><stop stop-color="#ae4583"/><stop offset=".55" stop-color="#e8a9ce"/><stop offset="1" stop-color="#fff1f6"/></radialGradient>
+          </defs>
+          <rect width="600" height="290" fill="#103e35"/>
+          <g transform="translate(510 144) rotate(17)" fill="url(#petal)" stroke="#fff0f5" stroke-width="2">
+            <path d="M0 0C-97 -121 -28 -165 0 -168C42 -166 91 -103 0 0Z"/>
+            <path d="M0 0C-197 -6 -136 201 -66 128Q-21 92 0 0M0 0C197 -6 136 201 66 128Q21 92 0 0"/>
+            <path d="M0 0C-113 -203 -233 -32 -135 29Q-70 72 0 0M0 0C113 -203 233 -32 135 29Q70 72 0 0"/>
+            <path fill="#972562" d="M0 0Q-89 -34 -31 38Q-50 93 0 66Q50 93 31 38Q89 -34 0 0"/>
+            <path fill="#ffc950" d="M-17 4Q0 -20 17 4L0 36Z"/>
+          </g>
+          <text x="38" y="163" fill="#f7f7e6" style="font: 68px Georgia,serif;letter-spacing:-3px">Orchidpedia</text>
+          <text x="43" y="199" fill="#b6dfbf" style="font: bold 14px Arial;letter-spacing:4px">ORCHID DATABASE</text>
+        </svg>
+      </template>
       <div class="showcase-grid" id="portfolio-grid">
         <!-- Javascript dynamic rendering -->
       </div>
@@ -1053,6 +1092,8 @@
 
     // 3. PORTFOLIO DATA SET (INCLUDES AI GENERATED DESIGNS)
     const portfolioItems = [
+      { id: 27, category: 'webdesign', type: 'site', cover: 'slg', title: 'SLG Consulting Group', desc: 'A consulting site where small businesses can explore government contracting services and book a consultation.', targetUrl: 'https://www.slgconsulting.us.com/' },
+      { id: 28, category: 'webdesign', type: 'site', cover: 'orchid', title: 'Orchidpedia', desc: 'A searchable orchid database with filters for genus, location and conservation status.', targetUrl: 'https://www.orchidpedia.org/' },
       // AI GENERATED DESIGNS (6)
       { id: 1, category: 'aidesign', title: 'KBK SPORTS Women’s Running Shorts', desc: 'AI-generated activewear concept rendering (1149x1369).', type: 'image', fileName: 'KBK SPORTS Women’s Running Shorts.png', width: 1149, height: 1369 },
       { id: 2, category: 'aidesign', title: 'Mini Rice Cooker Multi-function Cooker 1.8L', desc: 'AI-generated appliance product visual (1024x1536).', type: 'image', fileName: 'MiniRiceCooker.png', width: 1024, height: 1536 },
@@ -1098,6 +1139,22 @@
     function renderPortfolio() {
       gridContainer.innerHTML = '';
       portfolioItems.forEach((item, index) => {
+        if (item.type === 'site') {
+          const link = document.createElement('a');
+          link.className = 'showcase-card ui-card recent-site';
+          link.setAttribute('data-category', item.category);
+          link.setAttribute('data-recent', '');
+          link.href = item.targetUrl;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.innerHTML = document.getElementById(item.cover + '-cover').innerHTML +
+            `<div class="showcase-info">
+              <div class="site-label">Recent design <span>Visit site ↗</span></div>
+              <h3>${item.title}</h3><p>${item.desc}</p>
+            </div>`;
+          gridContainer.appendChild(link);
+          return;
+        }
         const card = document.createElement('div');
         card.className = `showcase-card ui-card category-${item.category}`;
         card.setAttribute('data-category', item.category);
@@ -1165,7 +1222,7 @@
         if (category === 'all') {
           card.classList.remove('hide');
         } else {
-          if (card.getAttribute('data-category') === category) {
+          if (category === 'recent' ? card.hasAttribute('data-recent') : card.getAttribute('data-category') === category) {
             card.classList.remove('hide');
           } else {
             card.classList.add('hide');
