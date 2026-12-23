@@ -26,11 +26,11 @@
       --bg-card: #ffffff;
       --border-subtle: #e2e8f0;
       --border-hover: #cbd5e1;
-      --text-main: #0f172a;
-      --text-muted: #64748b;
-      --accent-primary: #4f46e5;
+      --text-main: #19172d;
+      --text-muted: #50546a;
+      --accent-primary: #5434c4;
       --accent-secondary: #06b6d4;
-      --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #e11d48 100%);
+      --brand-gradient: linear-gradient(110deg,#5033c1,#6243da);
       --soft-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
       --hover-shadow: 0 12px 30px -4px rgba(79, 70, 229, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
     }
@@ -216,65 +216,18 @@
     /* ==========================================================================
        HERO SECTION
        ========================================================================== */
-    .hero {
-      padding-top: 11rem;
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: rgba(79, 70, 229, 0.08);
-      border: 1px solid rgba(79, 70, 229, 0.2);
-      color: var(--accent-primary);
-      padding: 0.4rem 1.2rem;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-content h1 {
-      font-size: 3.8rem;
-      font-weight: 800;
-      line-height: 1.05;
-      margin-bottom: 1rem;
-      letter-spacing: -1.5px;
-      color: var(--text-main);
-    }
-
-    .hero-content .subtitle {
-      font-size: 1.3rem;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      font-weight: 500;
-    }
-
-    .hero-card {
-      padding: 2.5rem;
-      background: var(--bg-surface);
-    }
-
-    .stat-number {
-      font-size: 2.8rem;
-      font-weight: 800;
-      background: var(--brand-gradient);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .stat-label {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-    }
-
+    .hero {display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:5%;padding-block:9rem 4rem}
+    .hero h1 {font-size:clamp(56px,7.6vw,98px);letter-spacing:-.075em;line-height:.96;margin:24px 0}
+    .hero h1 span {color:var(--accent-primary)}
+    .hero p {max-width:47ch;color:var(--text-muted);font-size:1.08rem;margin:14px 0 28px}
+    .eyebrow, figcaption {font:600 .78rem/1.5 monospace;letter-spacing:.09em;text-transform:uppercase}
+    .eyebrow {color:var(--accent-primary)}
+    .actions, figcaption {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .art {background:radial-gradient(ellipse at 75% 15%,#5840c4,#211b54 65%,#151333);border-radius:28px;color:white;overflow:hidden}
+    .art svg {display:block;width:100%}
+    figcaption {border-top:1px solid #ffffff45;padding:16px 6%;font-weight:500}
+    figcaption b {font:700 2.25rem 'Space Grotesk',Arial;color:#d4ff80;letter-spacing:-.05em}
+    .print-only {display:none}
     /* ==========================================================================
        ABOUT ME SECTION & CORE SERVICES
        ========================================================================== */
@@ -669,13 +622,11 @@
 
       section { padding: 4rem 0; }
 
-      .hero {
-        grid-template-columns: 1fr;
-        padding-top: 8.5rem;
-        gap: 2.5rem;
-      }
-
-      .hero-content h1 { font-size: 2.5rem; letter-spacing: -1px; }
+      .hero {grid-template-columns:1fr;padding-block:7.5rem 3rem;gap:2rem}
+      .hero h1 {font-size:clamp(48px,13vw,86px)}
+      .art {max-width:520px}
+      .mobile-burger {position:static;transform:none}
+      .nav-links:not(.mobile-active) {visibility:hidden}
 
       .about-grid, .pillars-grid, .contact-grid {
         grid-template-columns: 1fr;
@@ -698,6 +649,51 @@
       .contact-form { padding: 1.5rem; }
       .modal-preview-box { height: 260px; }
     }
+  
+    html {scroll-padding-top:80px}
+    .btn,.tab-btn {border-radius:99px;padding:.8rem 1.25rem}
+    .section-title {letter-spacing:-.055em;font-size:clamp(2.2rem,4vw,3.6rem);line-height:1.12;margin-bottom:1.2rem}
+    #about,#contact {background:#f6f5fc}
+    .timeline-content,.service-card,.pillar-card {box-shadow:none}
+    .timeline-content {border-left:4px solid #b4a5fa}
+    .filter-tabs {flex-wrap:wrap;gap:8px}
+    .showcase-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+    .media-placeholder {height:auto;aspect-ratio:1.52}
+    .category-webdesign img {object-position:top}
+    .category-logo img,.category-banner img {object-fit:contain;background:white}
+    .showcase-card img {transition:transform .35s ease}
+    .showcase-card:hover img {transform:scale(1.04)}
+    .contact-grid > *, .about-grid > * {min-width:0}
+    @media(max-width:900px){
+      .showcase-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .tab-btn,.actions .btn {padding:.7rem .9rem;font-size:.85rem}
+    }
+    @media(max-width:600px){
+      .showcase-grid,.services-grid,.contact-grid {grid-template-columns:minmax(0,1fr)}
+      .contact-form {padding:1rem}
+      figcaption {font-size:.66rem}
+    }
+    @media(prefers-reduced-motion:reduce){
+      * {scroll-behavior:auto;transition:none!important;animation:none!important}
+    }
+    @media print {
+      @page {margin:14mm}
+      header,footer,.actions,.art,#showcase,#contact,.modal-overlay,.pillars-grid,.timeline-node,.timeline::before,.section-subtitle,i {display:none!important}
+      body {font:10pt/1.35 Arial;overflow:visible!important}
+      .print-only,.hero,.about-grid {display:block}
+      .hero,section,.container,.timeline,.timeline-item,.timeline-content,.service-card,.about-text p {padding:0;margin:0;border:0;box-shadow:none}
+      .hero h1 {font-size:30pt;margin:6pt 0}
+      .hero br {display:none}
+      .hero p,.timeline-content p,.about-text p {font-size:10pt;margin:4pt 0}
+      #about .container > div,.timeline-item {margin-top:10pt!important}
+      .section-title {font-size:16pt;margin:10pt 0 5pt}
+      .section-title span {-webkit-text-fill-color:currentColor}
+      .services-grid {display:grid;grid-template-columns:1fr 1fr;gap:8pt}
+      .service-tags {gap:2pt}
+      .tag-pill {padding:1pt 3pt}
+      .timeline-item,.service-card {break-inside:avoid}
+      .timeline-content h3,.service-card h3 {font-size:11pt;margin:0}
+    }
   </style>
 </head>
 <body>
@@ -714,47 +710,42 @@
 
         <ul class="nav-links" id="nav-menu">
           <li><a href="#about" onclick="closeMobileMenu()">About Me</a></li>
-          <li><a href="#showcase" onclick="closeMobileMenu()">Showcase</a></li>
-          <li><a href="#experience" onclick="closeMobileMenu()">Career Evolution</a></li>
+          <li><a href="#showcase" onclick="closeMobileMenu()">Work</a></li>
+          <li><a href="#experience" onclick="closeMobileMenu()">Experience</a></li>
           <li><a href="#contact" onclick="closeMobileMenu()">Contact</a></li>
         </ul>
 
-        <a href="#contact" class="btn btn-brand nav-cta-btn">Initiate Contact</a>
+        <a href="#contact" class="btn btn-brand nav-cta-btn">Get in touch ↗</a>
       </nav>
     </div>
   </header>
 
   <!-- HERO SECTION -->
+  <main>
   <section class="hero container">
-    <div class="hero-content">
-      <div class="badge-pill">
-        <i class="fa-solid fa-bolt"></i> 20+ Years Technical Architecture
+    <div>
+      <div class="eyebrow">Senior Webmaster &nbsp; / &nbsp; Cebu, PH</div>
+      <h1>Geoffrey <br>Buenaflor<span>.</span></h1>
+      <p>I build and maintain WordPress websites, design brand graphics and edit short videos with AI tools.</p>
+      <div class="actions">
+        <a class="btn btn-brand" href="#showcase">View work ↘</a>
+        <button class="btn btn-ghost" onclick="window.print()">Print résumé</button>
       </div>
-      <h1>Geoffrey Buenaflor</h1>
-      <div class="subtitle">Senior Webmaster, Graphic Designer & AI Short-Video Editor</div>
-      <p style="color: var(--text-muted); margin-bottom: 2rem;">
-        Pioneering high-performance web infrastructure, Core Web Vitals speed optimization, creative digital asset production, and AI-driven short-form video editing.
-      </p>
-      <div style="display: flex; gap: 1rem;">
-        <a href="#showcase" class="btn btn-brand"><i class="fa-solid fa-cubes"></i> Explore Work</a>
-        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
-      </div>
+      <div class="print-only">jo0pre.github.io/portfolio/ · <span id="print-email"></span></div>
     </div>
-    
-    <div class="hero-card ui-card">
-      <div style="margin-bottom: 1.5rem;">
-        <div class="stat-number">99.9%</div>
-        <div class="stat-label">Uptime Maintenance Benchmark</div>
-      </div>
-      <div style="margin-bottom: 1.5rem;">
-        <div class="stat-number">20+ Yrs</div>
-        <div class="stat-label">Full-Stack Web Engineering</div>
-      </div>
-      <div>
-        <div class="stat-number">100/100</div>
-        <div class="stat-label">Core Web Vitals Performance Focus</div>
-      </div>
-    </div>
+    <figure class="art">
+      <svg viewBox="0 0 500 396" aria-hidden="true">
+        <defs>
+          <linearGradient id="ink" x2="1" y2="1">
+            <stop stop-color="#dfff88"/><stop offset=".48" stop-color="#95faea"/><stop offset="1" stop-color="#a99aff"/>
+          </linearGradient>
+          <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#ffffff38"/></pattern>
+        </defs>
+        <rect width="500" height="396" fill="url(#dots)"/>
+        <g id="ribbon" fill="none" stroke="url(#ink)" stroke-width="1.45" transform="translate(250 198) rotate(-24)"></g>
+      </svg>
+      <figcaption><b>20+</b> years in tech &amp; design</figcaption>
+    </figure>
   </section>
 
   <!-- ABOUT ME SECTION -->
@@ -762,7 +753,7 @@
     <div class="container">
       <div class="about-grid">
         <div class="about-text">
-          <h2 class="section-title">Behind the <span>Architecture & Design</span></h2>
+          <h2 class="section-title">About <span>me</span></h2>
           <p>
             I am a Senior Webmaster and Digital Designer based in Lapu-lapu City, Cebu, Philippines. With over two decades of hands-on technical experience, I bridge the gap between creative graphic design, AI short-video editing, and robust web infrastructure.
           </p>
@@ -849,13 +840,13 @@
   <!-- PORTFOLIO SHOWCASE SECTION -->
   <section id="showcase">
     <div class="container">
-      <h2 class="section-title">Portfolio <span>Showcase</span></h2>
-      <div class="section-subtitle">Categorized showcase containing web designs, AI generated product assets, logos, banners, YouTube videos, and Google Drive shorts. Click any card to preview.</div>
+      <h2 class="section-title">Selected <span>work</span></h2>
+      <div class="section-subtitle">Choose a category or open a project for a closer look.</div>
 
       <!-- FILTER TABS -->
       <div class="filter-tabs">
-        <button class="tab-btn active" onclick="filterShowcase('all', event)">All Assets</button>
-        <button class="tab-btn" onclick="filterShowcase('aidesign', event)">AI Generated Designs (6)</button>
+        <button class="tab-btn active" onclick="filterShowcase('all', event)">All work</button>
+        <button class="tab-btn" onclick="filterShowcase('aidesign', event)">AI designs (6)</button>
         <button class="tab-btn" onclick="filterShowcase('webdesign', event)">Web Design (4)</button>
         <button class="tab-btn" onclick="filterShowcase('logo', event)">Logo Design (4)</button>
         <button class="tab-btn" onclick="filterShowcase('banner', event)">Banners (4)</button>
@@ -872,7 +863,7 @@
   <!-- POP-UP LIGHTBOX MODAL -->
   <div class="modal-overlay" id="item-modal">
     <div class="modal-container ui-card">
-      <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      <button class="modal-close" aria-label="Close preview" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
       <div class="modal-body">
         <div class="modal-preview-box" id="modal-preview-container">
           <!-- Dynamic preview injected here -->
@@ -893,7 +884,7 @@
   <!-- CAREER EVOLUTION SECTION -->
   <section id="experience">
     <div class="container">
-      <h2 class="section-title">Career <span>Evolution</span></h2>
+      <h2 class="section-title">Work <span>experience</span></h2>
       <div class="section-subtitle">Over two decades of full-stack engineering, server administration, and visual media design.</div>
 
       <div class="timeline">
@@ -959,7 +950,7 @@
     <div class="container">
       <div class="contact-grid">
         <div>
-          <h2 class="section-title">Initiate <span>Contact</span></h2>
+          <h2 class="section-title">Get in <span>touch</span></h2>
           <p style="color: var(--text-muted); margin-bottom: 2rem;">
             Have a project or web administration role to discuss? Send a direct message below.
           </p>
@@ -994,12 +985,14 @@
                 </div>
                 
                 <!-- Custom hCaptcha Widget -->
-                <div class="h-captcha" data-sitekey="0ceae7e4-ca9c-4310-87b6-8f90cb4a43e2" style="margin-bottom: 1.2rem;"></div>
+                <div class="h-captcha" data-size="compact" data-sitekey="0ceae7e4-ca9c-4310-87b6-8f90cb4a43e2" style="margin-bottom: 1.2rem;"></div>
                 
                 <input type="hidden" name="_next" value="https://jo0pre.github.io/portfolio/" />
                 <button type="submit" id="submit-btn" class="btn btn-brand">
                   <i class="fa-solid fa-paper-plane"></i> Send Message
                 </button>
+                <p id="fs-success" role="status" style="display:none">Thanks! Your message was sent.</p>
+                <p id="fs-error" role="alert" style="display:none"><span id="fs-error-text"></span></p>
               </form>
         </div>
       </div>
@@ -1007,6 +1000,7 @@
   </section>
 
   <!-- FOOTER -->
+  </main>
   <footer>
     <div class="container">
       <p>&copy; 2026 Geoffrey Buenaflor. Hosted on <a href="https://github.com/jo0pre/portfolio" target="_blank" style="color: var(--accent-primary); font-weight:600;">GitHub Pages</a>.</p>
@@ -1016,6 +1010,16 @@
   <!-- JAVASCRIPT -->
   <script>
     // 1. Protected Email Reveal Handler
+    // Draw a twisted band of elliptical cross sections.
+    const ribbon = document.getElementById('ribbon');
+    for (let i = 0; i < 110; i++) {
+      const t = i * 2 * Math.PI / 110;
+      const ring = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+      ring.setAttribute('rx', 45 + 32 * Math.sin(2*t));
+      ring.setAttribute('ry', 87);
+      ring.setAttribute('transform', 'translate(' + 136*Math.cos(t) + ' ' + 83*Math.sin(t) + ') rotate(' + (i*540/110) + ')');
+      ribbon.append(ring);
+    }
     function revealEmail() {
       const u = "joopre";
       const d = "gmail.com";
@@ -1099,6 +1103,11 @@
         card.setAttribute('data-category', item.category);
         card.setAttribute('onclick', `openModal(${index})`);
 
+        card.tabIndex = 0;
+        card.setAttribute('role','button');
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+        });
         let mediaHTML = '';
         if (item.type === 'image') {
           const w = item.width || 620;
@@ -1141,7 +1150,9 @@
       });
     }
 
+    portfolioItems.sort((a,b) => Number(b.category === 'webdesign') - Number(a.category === 'webdesign'));
     renderPortfolio();
+    document.getElementById('print-email').textContent = ['joopre','gmail.com'].join('@');
 
     // 4. Tab Filtering Handler
     function filterShowcase(category, evt) {
@@ -1170,7 +1181,12 @@
     const modalDesc = document.getElementById('modal-desc');
     const modalActionBtn = document.getElementById('modal-action-btn');
 
+    let previousFocus;
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modalOverlay.classList.contains('active')) closeModal();
+    });
     function openModal(index) {
+      previousFocus = document.activeElement;
       const item = portfolioItems[index];
       modalTitle.innerText = item.title;
       modalDesc.innerText = item.desc;
@@ -1213,10 +1229,12 @@
       }
       
       modalOverlay.classList.add('active');
+      modalOverlay.querySelector('.modal-close').focus();
     }
 
     function closeModal() {
       modalOverlay.classList.remove('active');
+      previousFocus?.focus();
       modalContainer.innerHTML = '';
     }
 
@@ -1225,6 +1243,7 @@
     });
 
     // 6. FORMSPREE AJAX + HCAPTCHA SUBMISSION HANDLER
+    document.getElementById('contact-form').addEventListener('submit', handleFormSubmit);
     async function handleFormSubmit(event) {
       event.preventDefault();
       
