@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Explore Geoffrey Buenaflor’s WordPress websites, graphic designs and AI video projects. View his experience as a senior webmaster in Cebu, Philippines.">
   <title>Geoffrey Buenaflor | Senior Webmaster, Graphic Designer & AI Short-Video Editor</title>
   <link rel="canonical" href="https://jo0pre.github.io/">
   
@@ -13,9 +14,6 @@
   <!-- Non-Blocking Async CSS & Icons -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
-
-  <!-- Async Load hCaptcha API -->
-  <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 
   <style>
     /* ==========================================================================
@@ -261,7 +259,7 @@
       margin-bottom: 0.75rem;
     }
 
-    .pillar-card h4 { font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--text-main); }
+    .pillar-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; color: var(--text-main); }
     .pillar-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0; }
 
     .services-grid {
@@ -771,22 +769,22 @@
         <div class="pillars-grid">
           <div class="pillar-card ui-card">
             <i class="fa-solid fa-network-wired"></i>
-            <h4>Full-Stack Web Ops</h4>
+            <h3>Full-Stack Web Ops</h3>
             <p>From DNS management, domain hosting, and security to 99.9% uptime site reliability.</p>
           </div>
           <div class="pillar-card ui-card">
             <i class="fa-brands fa-wordpress"></i>
-            <h4>WordPress & Graphic Design</h4>
+            <h3>WordPress & Graphic Design</h3>
             <p>Expert in Elementor, Divi, Figma, Adobe Photoshop, and Illustrator, crafting high-converting layouts.</p>
           </div>
           <div class="pillar-card ui-card">
             <i class="fa-solid fa-film"></i>
-            <h4>AI Short-Video Editing</h4>
+            <h3>AI Short-Video Editing</h3>
             <p>Leveraging tools like CapCut and ElevenLabs to edit engaging short-form video content.</p>
           </div>
           <div class="pillar-card ui-card">
             <i class="fa-solid fa-timeline"></i>
-            <h4>Proven Evolution</h4>
+            <h3>Proven Evolution</h3>
             <p>Over 20 years continuously adapting from network administration and software QA to modern web engineering and visual media production.</p>
           </div>
         </div>
@@ -1025,7 +1023,7 @@
                 </div>
                 
                 <!-- Custom hCaptcha Widget -->
-                <div class="h-captcha" data-size="compact" data-sitekey="0ceae7e4-ca9c-4310-87b6-8f90cb4a43e2" style="margin-bottom: 1.2rem;"></div>
+                <div class="h-captcha" data-size="compact" data-sitekey="0ceae7e4-ca9c-4310-87b6-8f90cb4a43e2" style="min-height:144px;margin-bottom: 1.2rem;"></div>
                 
                 <input type="hidden" name="_next" value="https://jo0pre.github.io/" />
                 <button type="submit" id="submit-btn" class="btn btn-brand">
@@ -1172,7 +1170,7 @@
           const h = item.height || 280;
           mediaHTML = `
             <div class="media-placeholder">
-              <img src="${item.fileName}" alt="${item.title}" loading="lazy" width="${w}" height="${h}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <img data-src="${item.fileName}" alt="${item.title}" decoding="async" width="${w}" height="${h}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <div style="display:none; flex-direction:column; align-items:center; justify-content:center; height:100%; color:var(--text-muted);">
                 <i class="fa-solid fa-image" style="font-size:2rem; margin-bottom:0.5rem; color:var(--accent-primary);"></i>
                 <span style="font-size:0.8rem;">[ Upload ${item.fileName} ]</span>
@@ -1181,7 +1179,7 @@
           `;
         } else if (item.type === 'youtube') {
           mediaHTML = `
-            <div class="media-placeholder" style="background-image: url('https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg'); background-size: cover; background-position: center;">
+            <div class="media-placeholder" data-background="https://img.youtube.com/vi/${item.videoId}/hqdefault.jpg" style="background-size: cover; background-position: center;">
               <div style="background: rgba(255,255,255,0.4); width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(2px);">
                 <i class="fa-brands fa-youtube" style="font-size: 3.5rem; color: #e11d48; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2));"></i>
               </div>
@@ -1210,6 +1208,51 @@
 
     portfolioItems.sort((a,b) => Number(b.category === 'webdesign') - Number(a.category === 'webdesign'));
     renderPortfolio();
+
+    // Keep downloads close to the viewport, including when filters change.
+    function loadNearby(elements, margin, start) {
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach(start);
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          start(entry.target);
+        }
+      }, {rootMargin: margin + 'px 0px'});
+      elements.forEach(element => observer.observe(element));
+    }
+    loadNearby(gridContainer.querySelectorAll('[data-src], [data-background]'), 350, element => {
+      if (element.dataset.src) element.src = element.dataset.src;
+      else element.style.backgroundImage = 'url("' + element.dataset.background + '")';
+    });
+
+    // Reserve the compact widget's space and keep verification mandatory.
+    const inquiry = document.getElementById('contact-form');
+    let captchaRequested = false;
+    function loadCaptcha() {
+      if (captchaRequested) return;
+      captchaRequested = true;
+      const script = document.createElement('script');
+      script.src = 'https://js.hcaptcha.com/1/api.js';
+      script.async = true;
+      script.onerror = () => {
+        captchaRequested = false;
+        script.remove();
+        document.getElementById('fs-error-text').textContent =
+          'Verification could not load. Check your connection and select a form field to retry.';
+        document.getElementById('fs-error').style.display = 'block';
+      };
+      document.head.appendChild(script);
+    }
+    loadNearby([inquiry], 700, loadCaptcha);
+    inquiry.addEventListener('focusin', loadCaptcha);
+    inquiry.addEventListener('pointerdown', loadCaptcha);
+    document.querySelectorAll('a[href="#contact"]').forEach(link =>
+      link.addEventListener('click', loadCaptcha, {once:true})
+    );
     document.getElementById('print-email').textContent = ['joopre','gmail.com'].join('@');
 
     // 4. Tab Filtering Handler
